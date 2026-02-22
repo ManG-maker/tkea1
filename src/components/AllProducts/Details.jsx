@@ -1,8 +1,9 @@
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 const Details = () => {
     const { product_id } = useParams();
+    const navigate = useNavigate();
     const [product, setProduct] = useState(null);
 
     useEffect(() => {
@@ -28,8 +29,32 @@ const Details = () => {
         rating,
     } = product;
 
+    // convert category name to slug used by CategoryPage routes
+    const categoryToSlug = (c) => {
+        if (!c) return '';
+        const map = {
+            'Mobiles & Tablets': 'mobiles-tablets',
+            'Televisions': 'televisions',
+            'Laptops': 'laptops',
+            'Washing Machines': 'washing-machines',
+            'Home Appliances': 'home-appliances',
+            'Kitchen Appliances': 'kitchen-appliances',
+            'Camera': 'camera',
+            'Accessories': 'accessories'
+        };
+        // try exact map, otherwise fallback to a simple slugify
+        return map[c] || String(c).toLowerCase().replace(/\s+/g, '-');
+    };
+
+    const handleBack = () => {
+        const slug = categoryToSlug(category);
+        if (slug) navigate(`/category/${slug}`);
+        else navigate('/');
+    };
+
     return (
         <div className="max-w-4xl mx-auto p-6 bg-white shadow-md rounded-lg mt-6">
+            <button onClick={handleBack} className="btn btn-ghost mb-4">← Back</button>
             <h1 className="text-3xl font-bold mb-4">{product_title}</h1>
             <img src={product_image} alt={product_title} className="w-full max-h-96 object-contain mb-4" />
             <p className="mb-2"><strong>Category:</strong> {category}</p>

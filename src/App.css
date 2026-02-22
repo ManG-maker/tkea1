@@ -40,3 +40,34 @@
 .read-the-docs {
   color: #888;
 }
+
+/* Reveal-on-scroll animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cube card styling */
+.cube {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 1rem;
+  box-shadow: 0 12px 30px rgba(16, 24, 40, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  transition: transform 600ms ease, box-shadow 300ms ease;
+}
+.cube:hover {
+  transform: rotateY(12deg) rotateX(4deg);
+  box-shadow: 0 24px 44px rgba(16, 24, 40, 0.18);
+}
