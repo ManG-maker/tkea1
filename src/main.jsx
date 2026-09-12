@@ -15,6 +15,7 @@ import Contact from './pages/Contact';
 import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
 import QandA from './pages/QandA';
+import AdminDashboard from './components/Admin/AdminDashboard';
 const router = createBrowserRouter([
   {
     path: "/",
@@ -40,6 +41,10 @@ const router = createBrowserRouter([
       {
         path: "dashboard",
         element: <Dashboard></Dashboard>,
+      },
+      {
+        path: "admin",
+        element: <AdminDashboard />,
       },
       {
         path: '/statistics',
